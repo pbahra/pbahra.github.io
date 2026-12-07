@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavan Bahra · Computer Science, UMBC</title>
+  <meta name="description" content="Pavan Bahra is a Computer Science student at UMBC and an undergraduate researcher in data privacy and IoT security.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #14202b;
+      --ink-soft: #46576a;
+      --line: #dbe2e8;
+      --paper: #f7f9fa;
+      --card: #ffffff;
+      --accent: #0d7a6f;
+      --accent-soft: #e3f2ef;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--ink);
+      background: var(--paper); line-height: 1.65; font-size: 17px;
+    }
+    a { color: var(--accent); }
+    a:hover { text-decoration-thickness: 2px; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(247, 249, 250, 0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-family: var(--mono); font-weight: 500; color: var(--ink); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav ul a { color: var(--ink-soft); text-decoration: none; font-size: 15px; font-weight: 500; }
+    nav ul a:hover { color: var(--accent); }
+
+    /* Hero */
+    header.hero { padding: 88px 0 64px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-family: var(--mono); font-size: 14px; color: var(--accent); letter-spacing: 0.02em; margin: 0 0 14px; }
+    h1 { font-size: clamp(40px, 6vw, 60px); line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.02em; }
+    .tagline { font-size: 21px; color: var(--ink-soft); max-width: 680px; margin: 0 0 28px; }
+    .tagline strong { color: var(--ink); font-weight: 600; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; color: var(--ink-soft); margin-bottom: 30px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 15px;
+      text-decoration: none; border: 1.5px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.ghost { color: var(--accent); background: transparent; }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+    h2 {
+      font-size: 14px; font-family: var(--mono); font-weight: 500; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin: 0 0 24px;
+    }
+    h3 { font-size: 21px; margin: 0 0 6px; line-height: 1.3; }
+    .lede { font-size: 19px; max-width: 760px; }
+    .two-col { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
+    .side h4 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 0 0 10px; }
+    .side ul { margin: 0 0 26px; padding-left: 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+    .tags li {
+      font-family: var(--mono); font-size: 13px; background: var(--accent-soft); color: #0a5a52;
+      padding: 3px 10px; border-radius: 4px;
+    }
+
+    /* Projects */
+    .projects { display: grid; gap: 24px; }
+    .project {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 28px;
+      display: grid; grid-template-columns: 1fr 320px; gap: 28px;
+    }
+    .project .kind { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); margin: 0 0 8px; }
+    .project p { margin: 0 0 12px; }
+    .project dl { margin: 0; font-size: 15px; }
+    .project dt { font-weight: 600; margin-top: 10px; }
+    .project dd { margin: 2px 0 0; color: var(--ink-soft); }
+    .project .note { font-size: 14px; color: var(--ink-soft); font-style: italic; margin-top: 14px; }
+    .diagram {
+      background: #0f1b26; color: #cfe3e0; border-radius: 8px; padding: 18px;
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.5; align-self: start; overflow-x: auto;
+    }
+    .diagram .cap { color: #7fb8b0; display: block; margin-bottom: 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .diagram pre { margin: 0; white-space: pre; }
+
+    /* Experience / resume */
+    .timeline { display: grid; gap: 28px; }
+    .item h3 { font-size: 19px; }
+    .item .where { color: var(--ink-soft); font-size: 15px; margin: 0 0 8px; }
+    .item ul { margin: 0; padding-left: 20px; }
+    .resume-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .resume-card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+    .resume-card h3 { font-size: 18px; }
+    .resume-card ul { margin: 8px 0 0; padding-left: 20px; }
+
+    /* Contact */
+    .contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; font-size: 18px; }
+    .contact-list span { display: inline-block; width: 110px; font-family: var(--mono); font-size: 14px; color: var(--ink-soft); }
+    footer { padding: 32px 0 48px; font-size: 14px; color: var(--ink-soft); }
+
+    @media (max-width: 760px) {
+      nav ul { gap: 14px; }
+      .brand { display: none; }
+      nav .wrap { justify-content: center; }
+      nav ul li.hide-sm { display: none; }
+      header.hero { padding: 56px 0 44px; }
+      .two-col, .project, .resume-grid { grid-template-columns: 1fr; }
+      .project { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">pavan.bahra</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Computer Science · University of Maryland, Baltimore County</p>
+    <h1>Pavan Bahra</h1>
+    <p class="tagline">
+      CS student and undergraduate researcher working where <strong>AI, data, and security</strong> meet,
+      building systems that turn raw data into decisions people can trust.
+    </p>
+    <div class="meta">
+      <span>B.S. Computer Science, expected May 2028</span>
+      <span>DAMS Research Group</span>
+      <span>Washington DC–Baltimore Area</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/pavan-bahra/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/pbahra" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <div class="wrap two-col">
+    <div>
+      <h2>About</h2>
+      <p class="lede">
+        I'm a Computer Science student at UMBC and an undergraduate research assistant in the
+        <strong>DAMS (Data Management and Security) Research Group</strong>. Our work asks how sensitive
+        data from Internet of Things devices can be stored, shared, and analyzed without giving up user privacy.
+      </p>
+      <p>
+        That question is the center of what interests me: how AI, data, and security fit together.
+        My coursework in data structures, operating systems, computer architecture, and assembly language
+        gave me the foundation to build systems from the ground up. I've written a C++ cache with incremental
+        rehashing, built a two-tier tree index over full-length books, and read the x86-64 assembly that a
+        C compiler emits at different optimization levels. In January 2027 I start as an AI Engineer Intern
+        with SaNDAI Global.
+      </p>
+      <p>
+        Outside the classroom, I've built tracking systems that operations teams use every day, and I've
+        worked with a county CIO to review live web traffic logs for signs of intrusion attempts.
+      </p>
+      <p>
+        <strong>I'm looking for Summer 2027 internships in AI/ML, data analytics, or security analytics</strong>,
+        on-site, hybrid, or remote.
+      </p>
+    </div>
+    <aside class="side">
+      <h4>Languages &amp; tools</h4>
+      <ul class="tags">
+        <li>C++</li><li>C</li><li>Python</li><li>Java</li><li>x86-64 assembly</li>
+        <li>Linux/Bash</li><li>GCC</li><li>Excel</li><li>SharePoint</li>
+      </ul>
+      <h4>Interests</h4>
+      <ul class="tags">
+        <li>AI / ML</li><li>Data privacy</li><li>IoT security</li><li>Security analytics</li>
+      </ul>
+      <h4>Relevant coursework</h4>
+      <ul>
+        <li>Data Structures</li>
+        <li>Operating Systems</li>
+        <li>Computer Architecture</li>
+        <li>Computer Organization &amp; Assembly Language</li>
+        <li>Principles of Programming Languages</li>
+        <li>Discrete Structures</li>
+        <li>Linear Algebra</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Featured work</h2>
+    <div class="projects">
+
+      <article class="project">
+        <div>
+          <p class="kind">Research · DAMS Research Group, UMBC · Aug 2026 – Present</p>
+          <h3>Privacy-Preserving Data Management for IoT</h3>
+          <p>
+            IoT devices such as sensors, wearables, and smart-home hardware produce a constant stream of
+            personal data. The DAMS group studies how that data can be stored, shared, and analyzed so it
+            stays useful without exposing the people it describes, and how AI systems can interpret and
+            reason over data from connected devices.
+          </p>
+          <dl>
+            <dt>My role</dt>
+            <dd>Undergraduate research assistant (part-time, hybrid)</dd>
+            <dt>Focus</dt>
+            <dd>Data privacy, AI, IoT systems, semantic data</dd>
+            <dt>What it involves</dt>
+            <dd>Investigating privacy-aware data management techniques for IoT data, reviewing research
+              literature, and structuring datasets for semantic data research that helps AI systems interpret
+              connected-device data.</dd>
+          </dl>
+        </div>
+        <div class="diagram">
+          <span class="cap">Research question</span>
+<pre>IoT devices
+   │  raw, sensitive data
+   ▼
+[ store ] → [ share ] → [ analyze ]
+   │           │           │
+   └── privacy kept at each step
+               ▼
+  structured, semantic data
+               ▼
+  AI reasoning people can trust</pre>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <p class="kind">Course project · Data Structures</p>
+          <h3>Two-Tier Word-Frequency Index (Splay + AVL Trees)</h3>
+          <p>
+            A C++ index over a library of full-length books. A splay tree holds the books by title, and each
+            book's node contains its own AVL tree counting how often every word in that book appears. Looking
+            up a word in a book takes two fast tree searches.
+          </p>
+          <dl>
+            <dt>My role</dt>
+            <dd>Sole developer: design, implementation, and testing</dd>
+            <dt>Tools</dt>
+            <dd>C++</dd>
+            <dt>What it involved</dt>
+            <dd>Implementing zig-zig and zig-zag splay rotations so recently used books move to the root,
+              and AVL rotations with height tracking so every word tree stays balanced after each insert and removal.</dd>
+          </dl>
+          <p class="note">Design shown here; source code is kept private per course policy.</p>
+        </div>
+        <div class="diagram">
+          <span class="cap">Design</span>
+<pre>tier 1: splay tree of books
+  (keyed by title; recently
+   used books splay to root)
+        │
+        ▼  each book node holds
+tier 2: AVL tree of words
+  (word → count; height-
+   balanced after every change)
+
+query(title, word) → count</pre>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <p class="kind">Course project · Data Structures</p>
+          <h3>Hash-Table Cache with Incremental Rehashing</h3>
+          <p>
+            A C++ cache backed by a hash table that grows without stalling. Instead of copying every entry
+            into a larger table at once, it moves a share of entries on each operation, so no single insert or
+            remove pays the full cost of resizing.
+          </p>
+          <dl>
+            <dt>My role</dt>
+            <dd>Sole developer: design, implementation, and testing</dd>
+            <dt>Tools</dt>
+            <dd>C++</dd>
+            <dt>What it involved</dt>
+            <dd>Supporting three collision strategies (linear probing, quadratic probing, and double hashing)
+              chosen at runtime with function pointers and enums, and moving 25% of entries to the new table on
+              each insert or remove so lookups keep working while data moves.</dd>
+          </dl>
+          <p class="note">Design shown here; source code is kept private per course policy.</p>
+        </div>
+        <div class="diagram">
+          <span class="cap">Design</span>
+<pre>load factor too high?
+        │ yes
+        ▼
+ ┌─────────┐  25%/op  ┌─────────┐
+ │ old     │ ───────▶ │ new     │
+ │ table   │          │ table   │
+ └─────────┘          └─────────┘
+ lookups check both tables
+ until old is empty, then drop it</pre>
+        </div>
+      </article>
+
+      <article class="project">
+        <div>
+          <p class="kind">Course project · Computer Architecture</p>
+          <h3>Hex Dump Utility &amp; Assembly Analysis</h3>
+          <p>
+            A command-line tool in C that prints a file's raw bytes in hexadecimal and ASCII, the same view
+            people use to inspect binaries and file formats. I then compiled it with GCC at -O0, -O1, and -O3
+            and read the x86-64 assembly line by line. Function inlining, plus moving repeated library calls out
+            of the hot loop, cut stack usage from 144 to 72 bytes.
+          </p>
+          <dl>
+            <dt>My role</dt>
+            <dd>Sole developer and analyst</dd>
+            <dt>Tools</dt>
+            <dd>C, x86-64 assembly, GCC, Linux</dd>
+            <dt>What it involved</dt>
+            <dd>Parsing binary files into offset, hex, and ASCII columns, using assertions and input validation
+              to handle malformed data, then tracing how each optimization level changed the generated code.</dd>
+          </dl>
+          <p class="note">Design shown here; source code is kept private per course policy.</p>
+        </div>
+        <div class="diagram">
+          <span class="cap">Output format</span>
+<pre>offset    hex          ascii
+00000000  48 65 6c 6c  Hell
+00000004  6f 0a        o.
+
+compile: -O0 → -O1 → -O3
+result:  inlining + call
+         hoisting cut stack
+         144 → 72 bytes</pre>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <h3>Incoming AI Engineer Intern</h3>
+        <p class="where">SaNDAI Global, Student AI &amp; Analytics Talent Program · Remote · Starting January 2027</p>
+      </div>
+      <div class="item">
+        <h3>Undergraduate Research Assistant</h3>
+        <p class="where">DAMS (Data Management and Security) Research Group · UMBC · Hybrid · Aug 2026 – Present</p>
+        <ul>
+          <li>Investigate privacy-aware data management techniques for storing, sharing, and analyzing sensitive IoT data while protecting user privacy.</li>
+          <li>Review research literature and structure datasets for semantic data research, helping AI systems interpret and reason over connected-device data.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>IT Support Intern</h3>
+        <p class="where">Prince George's County Central Fleet Management · Capitol Heights, MD · June – August 2026</p>
+        <ul>
+          <li>Resolved technical requests for 250+ staff across Police, Health, Sheriff, and County Executive departments, supporting computerized systems in county fleet vehicles.</li>
+          <li>Automated citation tracking and fuel-card assignment in Excel and SharePoint, replacing manual sorting and lookup with a monthly automated report.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Analytical Intern</h3>
+        <p class="where">Specialty Construction Management · Hyattsville, MD · June – August 2025</p>
+        <ul>
+          <li>Built a formula-driven Excel inventory system tracking deliveries and stock across 150+ items, reducing manual tracking errors.</li>
+          <li>Reviewed site drawings and coordinated with supervisors and project managers to route materials to the correct locations.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Cybersecurity &amp; AI Intern</h3>
+        <p class="where">Prince George's County Summer Youth Enrichment Program · Largo, MD · July – August 2024</p>
+        <ul>
+          <li>Analyzed live IP address logs of traffic to county websites with the county CIO, flagging anomalous access patterns and potential intrusion attempts.</li>
+          <li>Studied data classification, malware, and emerging AI/LLM threats in weekly sessions with county cybersecurity professionals.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Web Development Intern</h3>
+        <p class="where">Mokxa Technologies · Columbia, MD · July – August 2024</p>
+        <ul>
+          <li>Earned three levels of Joget low-code certification, then shipped a Java expense tracker with interactive charts and date/week filtering that reached 75+ downloads.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="wrap">
+    <h2>Resume</h2>
+    <div class="resume-grid">
+      <div class="resume-card">
+        <h3>Education</h3>
+        <p class="where" style="margin:0;color:var(--ink-soft)">University of Maryland, Baltimore County</p>
+        <ul>
+          <li>B.S. Computer Science, expected May 2028</li>
+          <li>GPA: 3.45</li>
+          <li>Coursework: Data Structures, Operating Systems, Computer Architecture, Computer Organization &amp; Assembly Language, Principles of Programming Languages, Discrete Structures, Linear Algebra</li>
+        </ul>
+      </div>
+      <div class="resume-card">
+        <h3>At a glance</h3>
+        <ul>
+          <li>Incoming AI Engineer Intern, SaNDAI Global (Jan 2027)</li>
+          <li>Undergraduate researcher, DAMS Research Group</li>
+          <li>Four internships across IT, cybersecurity, analytics, and web development</li>
+          <li>C++, C, Python, Java, x86-64 assembly, Linux/Bash</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:24px">
+      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">Download full resume (PDF)</a>
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lede" style="margin-top:0">
+      I'm looking for Summer 2027 internships in AI/ML, data analytics, and security analytics. Email is the best way to reach me.
+    </p>
+    <ul class="contact-list">
+      <li><span>Email</span><a href="mailto:pbahra1@umbc.edu">pbahra1@umbc.edu</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/pavan-bahra/" target="_blank" rel="noopener">linkedin.com/in/pavan-bahra</a></li>
+      <li><span>GitHub</span><a href="https://github.com/pbahra" target="_blank" rel="noopener">github.com/pbahra</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Pavan Bahra · Built with HTML and CSS, hosted on GitHub Pages</div>
+</footer>
+
+</body>
+</html>
